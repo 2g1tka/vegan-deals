@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-15T12:40:49+01:00",
+ "generated_at": "2026-12-15T13:14:29+00:00",
  "postal_code": "12487",
  "week": {
   "number": 51,
@@ -20,7 +20,7 @@
    "store_id": "lidl",
    "store": "Lidl",
    "status": "error",
-   "message": "Lidl search API did not answer",
+   "message": "Lidl's search API is rate-limiting requests right now (HTTP 401)",
    "location": null,
    "offers_scanned": 0,
    "deals_found": 0
@@ -31,17 +31,18 @@
    "status": "ok",
    "message": null,
    "location": null,
-   "offers_scanned": 303,
+   "offers_scanned": 298,
    "deals_found": 22
   },
   {
    "store_id": "rewe",
    "store": "REWE",
-   "status": "ok",
-   "message": null,
-   "location": "REWE Christoph Kluwe oHG, Sterndamm 31,33,35",
-   "offers_scanned": 343,
-   "deals_found": 21
+   "status": "blocked",
+   "message": "www.rewe.de refuses automated requests (HTTP 403) - showing 21 deals from the previous update",
+   "location": null,
+   "offers_scanned": 0,
+   "deals_found": 21,
+   "stale": true
   },
   {
    "store_id": "kaufland",
