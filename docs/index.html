@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="This week's vegan supermarket deals from Lidl, Aldi Nord, REWE, Kaufland, Penny and Netto.">
+  <meta name="theme-color" content="#15803d" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Vegan Deals">
+  <title>Vegan Deals</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #f4f6f3;
+      --surface: #ffffff;
+      --surface-2: #eef2ec;
+      --text: #17201a;
+      --muted: #5d6b61;
+      --line: #dfe5dd;
+      --accent: #15803d;
+      --accent-strong: #166534;
+      --accent-soft: #dcfce7;
+      --sale: #c2410c;
+      --sale-soft: #ffedd5;
+      --friendly: #a16207;
+      --friendly-soft: #fef3c7;
+      --produce: #0e7490;
+      --produce-soft: #cffafe;
+      --shadow: 0 1px 2px rgba(16, 24, 18, .06), 0 2px 8px rgba(16, 24, 18, .05);
+      --radius: 14px;
+      --lidl: #0050aa; --aldi_nord: #1d4ed8; --rewe: #cc071e;
+      --kaufland: #e10915; --penny: #d0101b; --netto: #e6b800;
+      color-scheme: light;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1712; --surface: #17211a; --surface-2: #1f2b23; --text: #e8efe9; --muted: #9aaa9f;
+        --line: #2a382e; --accent: #4ade80; --accent-strong: #86efac; --accent-soft: #14532d;
+        --sale: #fb923c; --sale-soft: #431407; --friendly: #facc15; --friendly-soft: #422006;
+        --produce: #67e8f9; --produce-soft: #083344;
+        --shadow: 0 1px 2px rgba(0,0,0,.3);
+        color-scheme: dark;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    a { color: var(--accent); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Header */
+    header.top {
+      background: linear-gradient(140deg, #166534, #15803d 55%, #22c55e);
+      color: #fff; padding-top: max(14px, env(safe-area-inset-top, 0px)); padding-bottom: 56px;
+    }
+    @media (prefers-color-scheme: dark) { header.top { background: linear-gradient(140deg, #052e16, #14532d 60%, #166534); } }
+    .brandbar { display: flex; align-items: center; gap: 10px; }
+    .brandbar img { width: 34px; height: 34px; border-radius: 9px; }
+    .brandbar h1 { font-size: 1.25rem; margin: 0; letter-spacing: -.01em; flex: 1; }
+    .install-btn {
+      border: 1px solid rgba(255,255,255,.5); background: rgba(255,255,255,.12); color: #fff;
+      border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: .85rem;
+    }
+    .headline { margin: 18px 0 4px; font-size: clamp(1.5rem, 4.5vw, 2.1rem); font-weight: 750; letter-spacing: -.02em; line-height: 1.15; }
+    .subline { opacity: .9; font-size: .92rem; }
+
+    /* Store strip */
+    .stores {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+      margin-top: -40px; position: relative;
+    }
+    @media (max-width: 900px) { .stores { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .store-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 10px 12px; text-align: left; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+      border-top: 4px solid var(--store-color, var(--accent));
+    }
+    .store-card[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .store-card .name { font-weight: 700; font-size: .95rem; }
+    .store-card .count { font-size: 1.35rem; font-weight: 750; font-variant-numeric: tabular-nums; }
+    .store-card .count small { font-size: .78rem; font-weight: 500; color: var(--muted); }
+    .store-card .where { font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .store-card.down { opacity: .75; }
+    .store-card.down .count { font-size: .85rem; font-weight: 600; color: var(--muted); padding: 5px 0 3px; }
+
+    /* Controls */
+    .controls { margin: 18px 0 10px; display: flex; flex-direction: column; gap: 10px; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .search {
+      flex: 1 1 240px; display: flex; align-items: center; gap: 8px; background: var(--surface);
+      border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; min-height: 44px;
+    }
+    .search input { border: 0; outline: 0; background: transparent; flex: 1; min-width: 0; padding: 10px 0; }
+    .search:focus-within { border-color: var(--accent); }
+    select {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px; min-height: 44px; padding: 0 12px;
+    }
+    .chip {
+      border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 13px;
+      font-size: .88rem; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; min-height: 38px;
+    }
+    .chip .n { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; }
+    .chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .chip[aria-pressed="true"] .n { color: rgba(255,255,255,.85); }
+    @media (prefers-color-scheme: dark) { .chip[aria-pressed="true"] { color: #052e16; } .chip[aria-pressed="true"] .n { color: #14532d; } }
+    .chip.saved-chip[aria-pressed="true"] { background: #b45309; border-color: #b45309; color: #fff; }
+    .spacer { flex: 1; }
+
+    /* Notices */
+    .notice {
+      background: var(--friendly-soft); color: var(--text); border: 1px solid var(--line);
+      border-radius: 12px; padding: 10px 14px; font-size: .9rem; margin: 10px 0;
+    }
+    .result-meta { color: var(--muted); font-size: .88rem; margin: 6px 2px 10px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+    /* Section headings when grouped */
+    .group-title { display: flex; align-items: center; gap: 8px; margin: 22px 2px 10px; font-size: 1.05rem; }
+    .group-title .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--store-color); }
+    .group-title small { color: var(--muted); font-weight: 500; }
+
+    /* Cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    @media (max-width: 400px) { .grid { grid-template-columns: 1fr; } }
+    .deal {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+      display: grid; grid-template-columns: 84px 1fr; gap: 12px; padding: 12px; position: relative; min-width: 0;
+    }
+    .thumb {
+      width: 84px; height: 84px; border-radius: 10px; background: #fff; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid var(--line);
+    }
+    .thumb img { width: 100%; height: 100%; object-fit: contain; }
+    .thumb .ph { font-size: 2rem; }
+    .deal .body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-right: 64px; min-height: 26px; }
+    .tag { font-size: .7rem; font-weight: 700; letter-spacing: .02em; padding: 2px 7px; border-radius: 6px; text-transform: uppercase; }
+    .tag.store { color: #fff; background: var(--store-color); }
+    .tag.store.netto { color: #222; }
+    .tag.vegan { background: var(--accent-soft); color: var(--accent-strong); }
+    .tag.veggie { background: var(--friendly-soft); color: var(--friendly); }
+    .tag.produce { background: var(--produce-soft); color: var(--produce); }
+    .deal h3 { margin: 2px 0 0; font-size: .98rem; line-height: 1.3; font-weight: 650; overflow-wrap: anywhere; }
+    .deal .brand { color: var(--muted); font-size: .82rem; }
+    .price-row { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .price { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+    .was { color: var(--muted); text-decoration: line-through; font-size: .88rem; }
+    .off { background: var(--sale-soft); color: var(--sale); font-weight: 800; font-size: .8rem; padding: 2px 7px; border-radius: 6px; }
+    .loyalty { font-size: .8rem; color: var(--muted); }
+    .loyalty b { color: var(--text); }
+    .meta { font-size: .78rem; color: var(--muted); display: flex; gap: 4px 10px; flex-wrap: wrap; }
+    .meta .soon { color: var(--friendly); font-weight: 600; }
+    .deal .actions { position: absolute; top: 6px; right: 6px; display: flex; gap: 0; }
+    .icon-btn {
+      width: 32px; height: 32px; border-radius: 10px; border: 1px solid transparent; background: transparent;
+      display: grid; place-items: center; color: var(--muted); text-decoration: none; font-size: 1.05rem;
+    }
+    .icon-btn:hover { background: var(--surface-2); }
+    .icon-btn.on { color: #d97706; }
+    .why { font-size: .74rem; color: var(--muted); }
+
+    /* Top picks */
+    .picks { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 1fr); gap: 10px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+    .pick { scroll-snap-align: start; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow); display: flex; gap: 10px; align-items: center; min-width: 0; }
+    .pick .big { font-size: 1.5rem; font-weight: 850; color: var(--sale); font-variant-numeric: tabular-nums; }
+    .pick .t { font-weight: 650; font-size: .9rem; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .pick .s { font-size: .78rem; color: var(--muted); }
+
+    /* Saved list */
+    .saved-summary { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin-bottom: 12px; flex-wrap: wrap; }
+    .saved-summary .total { font-weight: 800; font-size: 1.15rem; }
+    .btn { border: 1px solid var(--line); background: var(--surface-2); border-radius: 10px; padding: 8px 12px; font-weight: 600; font-size: .88rem; }
+    .btn.danger { color: #b91c1c; }
+
+    .empty { text-align: center; padding: 48px 16px; color: var(--muted); }
+    .empty .big { font-size: 2.4rem; }
+    .skeleton { height: 110px; border-radius: var(--radius); background: linear-gradient(90deg, var(--surface) 0%, var(--surface-2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: sh 1.2s infinite; border: 1px solid var(--line); }
+    @keyframes sh { to { background-position: -200% 0; } }
+    @media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+    footer { color: var(--muted); font-size: .8rem; padding: 28px 0 40px; border-top: 1px solid var(--line); margin-top: 32px; }
+    footer ul { padding-left: 18px; margin: 6px 0; }
+    h2.section { font-size: 1.05rem; margin: 22px 2px 10px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <div class="brandbar">
+        <img src="icons/icon.svg" alt="" width="34" height="34">
+        <h1>Vegan Deals</h1>
+        <button class="install-btn" id="install" hidden>Install app</button>
+      </div>
+      <p class="headline" id="headline">Loading this week's deals…</p>
+      <div class="subline" id="subline">&nbsp;</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="stores" id="stores" aria-label="Stores"></section>
+    <div id="notices"></div>
+
+    <section id="picks-section" hidden>
+      <h2 class="section">Biggest savings</h2>
+      <div class="picks" id="picks"></div>
+    </section>
+
+    <section class="controls" aria-label="Filters">
+      <div class="row">
+        <label class="search">
+          <span aria-hidden="true">🔍</span>
+          <span class="sr-only">Search deals</span>
+          <input id="q" type="search" placeholder="Search: tofu, Haferdrink, Oatly…" autocomplete="off" enterkeyhint="search">
+        </label>
+        <label class="sr-only" for="sort">Sort by</label>
+        <select id="sort">
+          <option value="store">Group by store</option>
+          <option value="discount">Biggest discount</option>
+          <option value="price">Lowest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </div>
+      <div class="row" id="tier-chips">
+        <button class="chip" data-tier="vegan" aria-pressed="true">🌱 Vegan <span class="n" id="n-vegan">0</span></button>
+        <button class="chip" data-tier="veggie" aria-pressed="true">👍 Vegan-friendly <span class="n" id="n-veggie">0</span></button>
+        <button class="chip" data-tier="produce" aria-pressed="false">🥦 Fruit &amp; veg <span class="n" id="n-produce">0</span></button>
+        <span class="spacer"></span>
+        <button class="chip saved-chip" id="saved-toggle" aria-pressed="false">★ Saved <span class="n" id="n-saved">0</span></button>
+      </div>
+    </section>
+
+    <div class="result-meta" id="result-meta" aria-live="polite"></div>
+    <div id="results">
+      <div class="grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </main>
+
+  <footer class="wrap">
+    <p><b>Always check the label.</b> Deals are matched automatically from product names and store descriptions.
+      “Vegan” means labelled vegan, an all-vegan brand or an inherently plant-based product (tofu, oat drink…).
+      “Vegan-friendly” means only some varieties are vegan, or it is a vegetarian alternative.</p>
+    <p id="store-notes"></p>
+    <p>Data refreshes automatically every Monday and Thursday morning. Prices as published by the stores; regional differences possible.</p>
+  </footer>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const STORE_KEY = 'vd-saved-v2';
+    const PREF_KEY = 'vd-prefs-v2';
+    const TIER_LABEL = { vegan: 'Vegan', veggie: 'Vegan-friendly', produce: 'Fruit & veg' };
+    const REASON_LABEL = {
+      'labelled vegan': 'Labelled vegan',
+      'some varieties vegan': 'Only some varieties are vegan',
+      'vegetarian alternative': 'Vegetarian alternative – check for egg/milk',
+      'pflanzlich': 'Labelled plant-based (pflanzlich)',
+      'pflanzendrink': 'Plant drink', 'milchalternative': 'Dairy alternative', 'alternative': 'Meat/dairy alternative',
+      'fruit & veg': 'Fresh produce',
+    };
+    const fmtEUR = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' });
+    const fmtDay = new Intl.DateTimeFormat('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    const fmtShort = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short' });
+
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const safeUrl = (u) => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+    const day = (iso) => { const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? null : d; };
+    const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+
+    const storage = {
+      get(k, fallback) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; } catch { return fallback; } },
+      set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } },
+    };
+
+    const prefs = Object.assign({ tiers: ['vegan', 'veggie'], sort: 'store' }, storage.get(PREF_KEY, {}));
+    const state = {
+      data: null, deals: [], stores: [],
+      q: '', store: null, savedOnly: new URLSearchParams(location.search).get('view') === 'saved',
+      tiers: new Set(prefs.tiers), sort: prefs.sort,
+      saved: storage.get(STORE_KEY, {}), // id -> deal snapshot
+    };
+
+    // ---------------------------------------------------------------- data
+    async function load() {
+      try {
+        const res = await fetch('data/deals.json', { cache: 'no-cache' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const data = await res.json();
+        if (!Array.isArray(data.deals)) throw new Error('unexpected data format');
+        state.data = data;
+        const today = todayISO();
+        state.deals = data.deals.filter((d) => !d.valid_to || d.valid_to >= today);
+        state.stores = data.stores || [];
+        renderHeader();
+        renderStores();
+        renderNotices();
+        render();
+      } catch (err) {
+        console.error(err);
+        $('#headline').textContent = 'Could not load deals';
+        $('#subline').textContent = navigator.onLine ? 'Please try again later.' : 'You are offline and no saved copy is available yet.';
+        $('#results').innerHTML = `<div class="empty"><div class="big">📡</div><p>${esc(err.message)}</p><button class="btn" onclick="location.reload()">Retry</button></div>`;
+      }
+    }
+
+    // -------------------------------------------------------------- header
+    function renderHeader() {
+      const d = state.data;
+      const vegan = state.deals.filter((x) => x.tier !== 'produce').length;
+      const live = state.stores.filter((s) => s.status === 'ok' || s.stale).length;
+      $('#headline').textContent = `${vegan} vegan deal${vegan === 1 ? '' : 's'} this week`;
+      const parts = [];
+      if (d.week && d.week.from) parts.push(`Week ${d.week.number}: ${fmtShort.format(day(d.week.from))} – ${fmtShort.format(day(d.week.to))}`);
+      parts.push(`${live} of ${state.stores.length} stores`);
+      if (d.postal_code) parts.push(`PLZ ${d.postal_code}`);
+      if (d.generated_at) {
+        const g = new Date(d.generated_at);
+        parts.push(`updated ${g.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}, ${g.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })}`);
+      }
+      $('#subline').textContent = parts.join(' · ');
+      for (const t of ['vegan', 'veggie', 'produce']) $('#n-' + t).textContent = state.deals.filter((x) => x.tier === t).length;
+    }
+
+    function renderStores() {
+      const html = state.stores.map((s) => {
+        const ok = s.status === 'ok' || s.stale || s.status === 'skipped';
+        const n = state.deals.filter((d) => d.store_id === s.store_id && d.tier !== 'produce').length;
+        const where = s.offers_scanned ? `${s.offers_scanned} offers checked` : '';
+        const label = s.status === 'blocked' ? 'Unavailable' : (ok ? '' : 'Not updated');
+        return `<button class="store-card ${ok ? '' : 'down'}" style="--store-color: var(--${esc(s.store_id)})"
+                  data-store="${esc(s.store_id)}" aria-pressed="${state.store === s.store_id}"
+                  title="${esc(s.message || s.location || '')}">
+                  <span class="name">${esc(s.store)}</span>
+                  ${ok ? `<span class="count">${n} <small>vegan</small></span>` : `<span class="count">${esc(label)}</span>`}
+                  <span class="where">${esc(where || '—')}</span>
+                </button>`;
+      }).join('');
+      $('#stores').innerHTML = html;
+      const notes = state.stores.filter((s) => s.message).map((s) => `<li><b>${esc(s.store)}:</b> ${esc(s.message)}</li>`).join('');
+      $('#store-notes').innerHTML = notes ? `Store notes:<ul>${notes}</ul>` : '';
+    }
+
+    function renderNotices() {
+      const out = [];
+      const g = state.data.generated_at ? new Date(state.data.generated_at) : null;
+      const ageDays = g ? (Date.now() - g.getTime()) / 864e5 : 0;
+      if (ageDays > 8) out.push(`These deals were collected ${Math.round(ageDays)} days ago and may have ended.`);
+      if (!navigator.onLine) out.push('You are offline – showing the last downloaded deals.');
+      $('#notices').innerHTML = out.map((t) => `<div class="notice">${esc(t)}</div>`).join('');
+    }
+
+    // ------------------------------------------------------------- filters
+    function filtered() {
+      const q = state.q.trim().toLowerCase();
+      const words = q ? q.split(/\s+/) : [];
+      let list = state.savedOnly ? Object.values(state.saved) : state.deals;
+      return list.filter((d) => {
+        if (!state.savedOnly && !state.tiers.has(d.tier)) return false;
+        if (state.store && d.store_id !== state.store) return false;
+        if (words.length) {
+          const hay = `${d.name} ${d.brand || ''} ${d.description || ''} ${d.store} ${d.category || ''}`.toLowerCase();
+          if (!words.every((w) => hay.includes(w))) return false;
+        }
+        return true;
+      });
+    }
+
+    const tierRank = { vegan: 2, veggie: 1, produce: 0 };
+    const sorters = {
+      discount: (a, b) => (b.discount_percent || 0) - (a.discount_percent || 0) || a.price - b.price,
+      price: (a, b) => a.price - b.price,
+      name: (a, b) => a.name.localeCompare(b.name, 'de'),
+      store: (a, b) => (tierRank[b.tier] - tierRank[a.tier]) || (b.discount_percent || 0) - (a.discount_percent || 0),
+    };
+
+    // -------------------------------------------------------------- render
+    function render() {
+      const list = filtered().sort(sorters[state.sort] || sorters.store);
+      renderPicks();
+      const meta = [];
+      meta.push(`${list.length} deal${list.length === 1 ? '' : 's'}`);
+      if (state.store) meta.push(`at ${esc(storeName(state.store))} <button class="btn" data-clear-store>Show all stores</button>`);
+      $('#result-meta').innerHTML = meta.join(' ');
+      $('#n-saved').textContent = Object.keys(state.saved).length;
+      $('#saved-toggle').setAttribute('aria-pressed', state.savedOnly);
+      $('#tier-chips').querySelectorAll('[data-tier]').forEach((b) => {
+        b.setAttribute('aria-pressed', state.tiers.has(b.dataset.tier));
+        b.disabled = state.savedOnly;
+      });
+
+      const results = $('#results');
+      if (state.savedOnly) { results.innerHTML = savedView(list); return; }
+      if (!list.length) { results.innerHTML = emptyView(); return; }
+
+      if (state.sort === 'store' && !state.store) {
+        const order = state.stores.map((s) => s.store_id);
+        const groups = order.map((id) => [id, list.filter((d) => d.store_id === id)]).filter(([, l]) => l.length);
+        results.innerHTML = groups.map(([id, l]) => `
+          <h2 class="group-title" style="--store-color: var(--${esc(id)})"><span class="dot"></span>${esc(storeName(id))}
+            <small>${l.length} deal${l.length === 1 ? '' : 's'}${storeLocation(id)}</small></h2>
+          <div class="grid">${l.map(card).join('')}</div>`).join('');
+      } else {
+        results.innerHTML = `<div class="grid">${list.map(card).join('')}</div>`;
+      }
+    }
+
+    function renderPicks() {
+      const show = !state.savedOnly && !state.q && !state.store;
+      const picks = state.deals
+        .filter((d) => d.tier !== 'produce' && d.discount_percent >= 10)
+        .sort(sorters.discount).slice(0, 6);
+      $('#picks-section').hidden = !show || picks.length < 2;
+      if (!show) return;
+      $('#picks').innerHTML = picks.map((d) => `
+        <a class="pick" href="#deal-${esc(d.id)}" style="text-decoration:none;color:inherit">
+          <span class="big">−${d.discount_percent}%</span>
+          <span><span class="t">${esc(d.brand ? d.brand + ' ' : '')}${esc(d.name)}</span>
+          <span class="s">${esc(d.store)} · ${fmtEUR.format(d.price)}</span></span>
+        </a>`).join('');
+    }
+
+    function storeName(id) { return (state.stores.find((s) => s.store_id === id) || {}).store || id; }
+    function storeLocation(id) {
+      const s = state.stores.find((x) => x.store_id === id);
+      return s && s.location ? ` · ${esc(s.location)}` : '';
+    }
+
+    function validity(d) {
+      const today = todayISO();
+      if (d.valid_from && d.valid_from > today) return `<span class="soon">from ${fmtDay.format(day(d.valid_from))}</span>`;
+      if (d.valid_to) return `until ${fmtDay.format(day(d.valid_to))}`;
+      return '';
+    }
+
+    function card(d) {
+      const saved = !!state.saved[d.id];
+      const url = safeUrl(d.url);
+      const img = safeUrl(d.image);
+      const reason = REASON_LABEL[d.reason] || (d.reason && d.reason.startsWith('brand:') ? 'Brand: ' + d.reason.slice(6) : d.reason || '');
+      const meta = [d.pack_size && esc(d.pack_size), d.unit_price && esc(d.unit_price), validity(d)].filter(Boolean);
+      const desc = d.description && d.description !== d.pack_size ? d.description : '';
+      return `
+        <article class="deal" id="deal-${esc(d.id)}" style="--store-color: var(--${esc(d.store_id)})">
+          <div class="thumb">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'ph',textContent:'🛒'}))">` : '<span class="ph">🛒</span>'}</div>
+          <div class="body">
+            <div class="tags">
+              <span class="tag store ${esc(d.store_id)}">${esc(d.store)}</span>
+              <span class="tag ${esc(d.tier)}" title="${esc(reason)}">${esc(TIER_LABEL[d.tier] || d.tier)}</span>
+            </div>
+            <h3>${esc(d.name)}</h3>
+            ${d.brand || desc ? `<div class="brand">${esc([d.brand, desc].filter(Boolean).join(' · '))}</div>` : ''}
+            <div class="price-row">
+              <span class="price">${fmtEUR.format(d.price)}</span>
+              ${d.original_price ? `<span class="was">${fmtEUR.format(d.original_price)}</span>` : ''}
+              ${d.discount_percent ? `<span class="off">−${d.discount_percent}%</span>` : ''}
+            </div>
+            ${d.loyalty_price ? `<div class="loyalty">with ${esc(d.loyalty_label || 'app')}: <b>${fmtEUR.format(d.loyalty_price)}</b></div>`
+              : d.loyalty_label ? `<div class="loyalty">${esc(d.loyalty_label)}</div>` : ''}
+            ${meta.length ? `<div class="meta">${meta.map((m) => `<span>${m}</span>`).join('')}</div>` : ''}
+            ${d.tier !== 'produce' && reason ? `<div class="why">${esc(reason)}</div>` : ''}
+          </div>
+          <div class="actions">
+            <button class="icon-btn ${saved ? 'on' : ''}" data-save="${esc(d.id)}" aria-pressed="${saved}" aria-label="${saved ? 'Remove from' : 'Add to'} shopping list" title="${saved ? 'Saved' : 'Save to shopping list'}">${saved ? '★' : '☆'}</button>
+            ${url ? `<a class="icon-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="Open at ${esc(d.store)}" title="Open at ${esc(d.store)}">↗</a>` : ''}
+          </div>
+        </article>`;
+    }
+
+    function emptyView() {
+      const hint = state.q ? 'No deal matches your search.' : (state.tiers.size ? 'Nothing in this selection right now.' : 'Pick at least one category above.');
+      return `<div class="empty"><div class="big">🥕</div><p>${esc(hint)}</p></div>`;
+    }
+
+    function savedView(list) {
+      if (!list.length) return `<div class="empty"><div class="big">☆</div><p>Your shopping list is empty.<br>Tap ☆ on a deal to save it.</p></div>`;
+      const today = todayISO();
+      const active = list.filter((d) => !d.valid_to || d.valid_to >= today);
+      const total = active.reduce((s, d) => s + (d.price || 0), 0);
+      const expired = list.length - active.length;
+      return `
+        <div class="saved-summary">
+          <div><div class="total">${fmtEUR.format(total)}</div>
+            <div class="why">${active.length} item${active.length === 1 ? '' : 's'} at offer price${expired ? ` · ${expired} expired` : ''}</div></div>
+          <div class="row">
+            ${expired ? '<button class="btn" data-clear-expired>Remove expired</button>' : ''}
+            <button class="btn danger" data-clear-all>Clear list</button>
+          </div>
+        </div>
+        <div class="grid">${list.sort(sorters.store).map(card).join('')}</div>`;
+    }
+
+    // -------------------------------------------------------------- events
+    function savePrefs() { storage.set(PREF_KEY, { tiers: [...state.tiers], sort: state.sort }); }
+
+    document.addEventListener('click', (e) => {
+      const t = e.target.closest('button, a');
+      if (!t) return;
+      if (t.dataset.save) {
+        const id = t.dataset.save;
+        if (state.saved[id]) delete state.saved[id];
+        else { const d = state.deals.find((x) => x.id === id); if (d) state.saved[id] = d; }
+        storage.set(STORE_KEY, state.saved);
+        render();
+      } else if (t.dataset.tier) {
+        state.tiers.has(t.dataset.tier) ? state.tiers.delete(t.dataset.tier) : state.tiers.add(t.dataset.tier);
+        savePrefs(); render();
+      } else if (t.dataset.store) {
+        state.store = state.store === t.dataset.store ? null : t.dataset.store;
+        renderStores(); render();
+      } else if (t.hasAttribute('data-clear-store')) {
+        state.store = null; renderStores(); render();
+      } else if (t.id === 'saved-toggle') {
+        state.savedOnly = !state.savedOnly; render();
+      } else if (t.hasAttribute('data-clear-expired')) {
+        const today = todayISO();
+        for (const [id, d] of Object.entries(state.saved)) if (d.valid_to && d.valid_to < today) delete state.saved[id];
+        storage.set(STORE_KEY, state.saved); render();
+      } else if (t.hasAttribute('data-clear-all')) {
+        if (t.dataset.confirm) { state.saved = {}; storage.set(STORE_KEY, state.saved); render(); }
+        else { t.dataset.confirm = '1'; t.textContent = 'Tap again to clear'; setTimeout(() => { if (t.isConnected) { delete t.dataset.confirm; t.textContent = 'Clear list'; } }, 3000); }
+      } else if (t.classList.contains('pick')) {
+        // make sure the target card is visible
+        state.store = null; state.q = ''; $('#q').value = '';
+        const d = state.deals.find((x) => 'deal-' + x.id === t.getAttribute('href').slice(1));
+        if (d && !state.tiers.has(d.tier)) state.tiers.add(d.tier);
+        render();
+      }
+    });
+
+    let qTimer;
+    $('#q').addEventListener('input', (e) => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = e.target.value; render(); }, 120); });
+    $('#sort').value = state.sort;
+    $('#sort').addEventListener('change', (e) => { state.sort = e.target.value; savePrefs(); render(); });
+    window.addEventListener('online', () => state.data && renderNotices());
+    window.addEventListener('offline', () => state.data && renderNotices());
+
+    // ---------------------------------------------------------- PWA bits
+    let installEvent = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); installEvent = e; $('#install').hidden = false; });
+    $('#install').addEventListener('click', async () => {
+      if (!installEvent) return;
+      installEvent.prompt();
+      await installEvent.userChoice.catch(() => null);
+      installEvent = null; $('#install').hidden = true;
+    });
+    window.addEventListener('appinstalled', () => { $('#install').hidden = true; });
+
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js').catch((err) => console.warn('Service worker not registered', err));
+    }
+
+    load();
+  })();
+  </script>
+</body>
+</html>

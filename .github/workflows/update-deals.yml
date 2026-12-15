@@ -1,0 +1,52 @@
+name: Update vegan deals
+
+on:
+  schedule:
+    # Monday and Thursday 05:30 UTC (06:30 CET) - new weekly offers go live on Monday,
+    # Thursday picks up the mid-week ("ab Donnerstag") offers.
+    - cron: '30 5 * * 1,4'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-deals
+  cancel-in-progress: false
+
+jobs:
+  update-deals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run matcher tests
+        run: python -m pytest -q
+
+      - name: Fetch deals
+        # Exits non-zero only if *no* store could be read; then nothing is committed.
+        run: python main.py --no-archive
+        env:
+          PYTHONUNBUFFERED: 1
+
+      - name: Commit updated data
+        run: |
+          if git diff --quiet -- docs/data/deals.json; then
+            echo "No changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/deals.json
+          git commit -m "chore: update vegan deals ($(date -u +%Y-%m-%d))"
+          git push
