@@ -34,5 +34,12 @@ STORES = {
     "netto": "Netto",
 }
 
+# Official leaflet / offers pages. The app links to these when a store's
+# offers could not be read automatically, so you can check them by hand.
+LEAFLET_URLS = {
+    "lidl": "https://www.lidl.de/c/online-prospekte/s10005610",
+    "netto": "https://www.netto-online.de/angebote",
+}
+
 # Which match tiers end up in the PWA. "produce" = fresh fruit & veg on offer.
 EXPORT_TIERS = ("vegan", "veggie", "produce")

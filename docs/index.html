@@ -94,6 +94,11 @@
     .store-card .count small { font-size: .78rem; font-weight: 500; color: var(--muted); }
     .store-card .where { font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .store-card.down { opacity: .75; }
+    a.store-card { color: inherit; text-decoration: none; }
+    a.store-card.down { opacity: 1; }
+    a.store-card .where { color: var(--accent-strong); font-weight: 650; }
+    a.store-card:hover { background: var(--surface-2); }
+    #store-notes a { color: var(--accent-strong); font-weight: 600; }
     .store-card.down .count { font-size: .85rem; font-weight: 600; color: var(--muted); padding: 5px 0 3px; }
 
     /* Controls */
@@ -276,7 +281,7 @@
 
     const $ = (sel) => document.querySelector(sel);
     const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const safeUrl = (u) => { try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
+    const safeUrl = (u) => { if (!u || typeof u !== 'string') return ''; try { const x = new URL(u, location.href); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch { return ''; } };
     const day = (iso) => { const d = new Date(iso + 'T12:00:00'); return isNaN(d) ? null : d; };
     const todayISO = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
 
@@ -338,8 +343,19 @@
       const html = state.stores.map((s) => {
         const ok = s.status === 'ok' || s.stale || s.status === 'skipped';
         const n = state.deals.filter((d) => d.store_id === s.store_id && d.tier !== 'produce').length;
-        const where = s.offers_scanned ? `${s.offers_scanned} offers checked` : '';
+        const where = s.stale ? 'From last update' : (s.offers_scanned ? `${s.offers_scanned} offers checked` : '');
         const label = s.status === 'blocked' ? 'Unavailable' : (ok ? '' : 'Not updated');
+        const leaflet = safeUrl(s.leaflet_url);
+        if (!ok && leaflet) {
+          // No data for this store: send people to the official leaflet instead.
+          return `<a class="store-card down" style="--store-color: var(--${esc(s.store_id)})"
+                    href="${esc(leaflet)}" target="_blank" rel="noopener noreferrer"
+                    title="${esc(s.message || '')} – open ${esc(s.store)}'s leaflet">
+                    <span class="name">${esc(s.store)}</span>
+                    <span class="count">No online data</span>
+                    <span class="where">Open leaflet ↗</span>
+                  </a>`;
+        }
         return `<button class="store-card ${ok ? '' : 'down'}" style="--store-color: var(--${esc(s.store_id)})"
                   data-store="${esc(s.store_id)}" aria-pressed="${state.store === s.store_id}"
                   title="${esc(s.message || s.location || '')}">
@@ -349,7 +365,11 @@
                 </button>`;
       }).join('');
       $('#stores').innerHTML = html;
-      const notes = state.stores.filter((s) => s.message).map((s) => `<li><b>${esc(s.store)}:</b> ${esc(s.message)}</li>`).join('');
+      const notes = state.stores.filter((s) => s.message).map((s) => {
+        const leaflet = safeUrl(s.leaflet_url);
+        const link = leaflet ? ` – <a href="${esc(leaflet)}" target="_blank" rel="noopener noreferrer">check the leaflet ↗</a>` : '';
+        return `<li><b>${esc(s.store)}:</b> ${esc(s.message)}${link}</li>`;
+      }).join('');
       $('#store-notes').innerHTML = notes ? `Store notes:<ul>${notes}</ul>` : '';
     }
 

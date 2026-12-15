@@ -4,7 +4,7 @@
  * - Product images (other origins): cache first, capped.
  * Bump VERSION when the shell files change.
  */
-const VERSION = 'v2-2026-12-15b';
+const VERSION = 'v2-2026-12-15c';
 const SHELL_CACHE = `vd-shell-${VERSION}`;
 const DATA_CACHE = 'vd-data';
 const IMG_CACHE = 'vd-img';

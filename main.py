@@ -21,7 +21,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Iterable, Optional
 
-from config import DEFAULT_PLZ, EXPORT_TIERS, OUTPUT_DIR, PWA_DATA_FILE, STORES
+from config import DEFAULT_PLZ, EXPORT_TIERS, LEAFLET_URLS, OUTPUT_DIR, PWA_DATA_FILE, STORES
 from models import DiscountItem, StoreResult
 from scrapers import ALL_SCRAPERS, BaseScraper, StoreBlocked, StoreUnavailable
 from scrapers.base import iso_week_range
@@ -160,6 +160,8 @@ def build_payload(results: list[StoreResult], plz: str, previous: dict,
         deals.extend(store_deals)
         stores.append(info)
 
+    for info in stores:
+        info["leaflet_url"] = LEAFLET_URLS.get(info["store_id"])
     deals.sort(key=sort_key)
     stores.sort(key=lambda s: STORE_ORDER.get(s["store_id"], 99))
     by_tier = {t: sum(1 for d in deals if d.get("tier") == t) for t in TIER_RANK}
