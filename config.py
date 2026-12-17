@@ -32,6 +32,9 @@ STORES = {
     "kaufland": "Kaufland",
     "penny": "Penny",
     "netto": "Netto",
+    "edeka": "EDEKA",
+    "biocompany": "Bio Company",
+    "budni": "Budni",
 }
 
 # Official leaflet / offers pages. The app links to these when a store's
@@ -39,6 +42,9 @@ STORES = {
 LEAFLET_URLS = {
     "lidl": "https://www.lidl.de/c/online-prospekte/s10005610",
     "netto": "https://www.netto-online.de/angebote",
+    "edeka": "https://www.edeka.de/angebote/",
+    "biocompany": "https://angebote.biocompany.de/",
+    "budni": "https://www.budni.de/sortiment/angebote",
 }
 
 # Which match tiers end up in the PWA. "produce" = fresh fruit & veg on offer.

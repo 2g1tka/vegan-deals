@@ -1,7 +1,7 @@
 # 🌱 Vegan Deals
 
 A small Progressive Web App that collects this week's supermarket offers from
-**Lidl, Aldi Nord, REWE, Kaufland, Penny and Netto**, keeps the vegan and
+**Lidl, Aldi Nord, REWE, Kaufland, Penny, Netto, EDEKA, Bio Company and Budni**, keeps the vegan and
 vegan-friendly ones and shows them as a clean, searchable summary – installable
 on your phone and usable offline.
 
@@ -54,9 +54,15 @@ code 1 only if *no* store could be read.
 | Penny | JSON-LD on penny.de/angebote, detail pages for discount/app price | National offers |
 | Lidl | Lidl online-shop search (vegan, pflanzlich, tofu, …) | Lidl's weekly *food* leaflet is images only, so only discounted items found via the shop search appear. Lidl rate-limits this API (HTTP 401); the run backs off and keeps the last known Lidl deals. |
 | Netto | netto-online.de | **Currently unavailable**: the site answers automated requests with HTTP 403. The app shows Netto as "Unavailable"; the scraper picks it up automatically if access is allowed again. |
+| Bio Company | Offer cards on angebote.biocompany.de, incl. the store's own *Vegan* tag | Berlin/Hamburg/Potsdam/Dresden organic chain. Only the 48 biggest discounts are on the main page; the rest load via URLs the site's robots.txt excludes, so they are skipped. "Tagespreis" items have no price and are skipped. |
+| Budni | The website's own offer API (`budni.de/api/...`): weekly, weekend and "happy" deals | Drugstore with food; ~10 stores in Berlin, most in Hamburg. Offers are the same in almost every store; the store with the closest postcode is used. |
+| EDEKA | – | **Currently unavailable**: edeka.de answers automated requests with "Access Denied" (HTTP 403). The app links to edeka.de/angebote instead. |
 
 When a store fails, deals from the previous run that are still valid are kept
 and marked as "from the previous update".
+
+**dm** is not included: dm has no weekly price offers (fixed "Dauerpreise"),
+and the product API behind dm.de forbids automated access in its robots.txt.
 
 ## How products are classified (`vegan_matcher.py`)
 
@@ -89,7 +95,8 @@ All paths in the PWA are relative, so it works under any sub-path.
 
 REWE answers requests from GitHub's data-centre servers with HTTP 403, so the
 workflow only carries the last known REWE deals forward. `local_update.py`
-refreshes REWE from your own connection and pushes the new `deals.json`:
+refreshes REWE from your own connection, plus any other store the latest GitHub
+run could not update, and pushes the new `deals.json`:
 
 ```powershell
 .venv\Scripts\python.exe local_update.py --dry-run   # test: refresh only, no commit

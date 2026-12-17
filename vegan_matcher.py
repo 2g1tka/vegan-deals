@@ -132,7 +132,7 @@ _VEGAN_BRANDS = [
 # Brands with mixed vegan / vegetarian ranges -> vegan-friendly, check label
 _VEGGIE_BRANDS = [
     "garden gourmet", "mein veggie tag", "k-take it veggie", "take it veggie", "quorn",
-    "the vegetarian butcher", "my vay", "endori", "katjes",
+    "the vegetarian butcher", "my vay", "endori", "katjes", "tartex",
 ]
 
 

@@ -69,7 +69,7 @@ class BaseScraper(ABC):
             except httpx.HTTPError as e:
                 last_error = f"{type(e).__name__}: {e}"
             else:
-                if resp.status_code == 200:
+                if resp.status_code in (200, 204):  # 204: endpoint has nothing right now
                     return resp
                 if resp.status_code == 403 or _looks_like_challenge(resp):
                     raise StoreBlocked(

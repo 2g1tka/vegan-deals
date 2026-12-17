@@ -1,7 +1,10 @@
 """Store scrapers. Each returns all current offers; vegan filtering happens in main.py."""
 
 from scrapers.aldi_nord import AldiNordScraper
+from scrapers.biocompany import BioCompanyScraper
+from scrapers.budni import BudniScraper
 from scrapers.base import BaseScraper, StoreBlocked, StoreUnavailable
+from scrapers.edeka import EdekaScraper
 from scrapers.kaufland import KauflandScraper
 from scrapers.lidl import LidlScraper
 from scrapers.netto import NettoScraper
@@ -15,6 +18,9 @@ ALL_SCRAPERS = [
     KauflandScraper,
     PennyScraper,
     NettoScraper,
+    EdekaScraper,
+    BioCompanyScraper,
+    BudniScraper,
 ]
 
 __all__ = [
@@ -23,6 +29,9 @@ __all__ = [
     "StoreBlocked",
     "StoreUnavailable",
     "AldiNordScraper",
+    "BioCompanyScraper",
+    "BudniScraper",
+    "EdekaScraper",
     "KauflandScraper",
     "LidlScraper",
     "NettoScraper",

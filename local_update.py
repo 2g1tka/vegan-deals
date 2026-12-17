@@ -1,6 +1,9 @@
 """
-Refresh the stores that refuse GitHub's servers (REWE) from this PC and push
-the new docs/data/deals.json. GitHub Actions keeps updating the other stores.
+Refresh the stores that refuse GitHub's servers from this PC and push the new
+docs/data/deals.json. GitHub Actions keeps updating the other stores.
+
+Refreshed here: REWE (always blocked on GitHub) plus every store the latest
+GitHub run could not update (status not "ok", or only carried-over deals).
 
     .venv\\Scripts\\python.exe local_update.py            # refresh + commit + push
     .venv\\Scripts\\python.exe local_update.py --dry-run  # refresh only, no git changes
@@ -20,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATA = "docs/data/deals.json"
-STORES = ["rewe"]
+ALWAYS = ["rewe"]  # refuses GitHub's servers
 LOG = ROOT / "output" / "local_update.log"
 
 
@@ -39,14 +42,24 @@ def git(*args: str, check: bool = True) -> subprocess.CompletedProcess:
     return res
 
 
-def refresh() -> dict:
-    """Run the scraper for STORES; returns their status entries from deals.json."""
-    res = subprocess.run([sys.executable, "main.py", "--stores", *STORES, "--no-archive"],
+def stores_to_refresh() -> list[str]:
+    try:
+        data = json.loads((ROOT / DATA).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return ALWAYS
+    failed = [s["store_id"] for s in data.get("stores", [])
+              if s.get("status") != "ok" or s.get("stale")]
+    return list(dict.fromkeys(ALWAYS + failed))
+
+
+def refresh(stores: list[str]) -> dict:
+    """Run the scraper for `stores`; returns their status entries from deals.json."""
+    res = subprocess.run([sys.executable, "main.py", "--stores", *stores, "--no-archive"],
                          cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
     for line in (res.stdout + res.stderr).strip().splitlines():
         log("  " + line)
     data = json.loads((ROOT / DATA).read_text(encoding="utf-8"))
-    return {s["store_id"]: s for s in data["stores"] if s["store_id"] in STORES}
+    return {s["store_id"]: s for s in data["stores"] if s["store_id"] in stores}
 
 
 def main() -> int:
@@ -62,7 +75,9 @@ def main() -> int:
         git("pull", "--rebase", "--autostash", "--quiet")
 
     for attempt in (1, 2):
-        stores = refresh()
+        wanted = stores_to_refresh()
+        log("refreshing: " + ", ".join(wanted))
+        stores = refresh(wanted)
         fresh = [sid for sid, s in stores.items() if s["status"] == "ok"]
         if not fresh:
             msgs = "; ".join(f"{sid}: {s.get('message') or s['status']}" for sid, s in stores.items())
@@ -80,7 +95,7 @@ def main() -> int:
 
         git("add", "--", DATA)
         git("commit", "--quiet", "-m",
-            f"chore: update {', '.join(s.upper() for s in fresh)} deals from local run "
+            f"chore: update {', '.join(stores[s]['store'] for s in fresh)} deals from local run "
             f"({datetime.now():%Y-%m-%d})", "--", DATA)
         if git("push", "--quiet", check=False).returncode == 0:
             log("pushed")

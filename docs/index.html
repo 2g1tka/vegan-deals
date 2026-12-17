@@ -36,6 +36,7 @@
       --radius: 14px;
       --lidl: #0050aa; --aldi_nord: #1d4ed8; --rewe: #cc071e;
       --kaufland: #e10915; --penny: #d0101b; --netto: #e6b800;
+      --edeka: #f2b705; --biocompany: #5f8f1d; --budni: #0072bc;
       color-scheme: light;
     }
     @media (prefers-color-scheme: dark) {
@@ -79,17 +80,19 @@
 
     /* Store strip */
     .stores {
-      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+      display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 8px;
       margin-top: -40px; position: relative;
     }
-    @media (max-width: 900px) { .stores { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 1100px) { .stores { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    @media (max-width: 700px) { .stores { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .store-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
-      padding: 10px 12px; text-align: left; display: flex; flex-direction: column; gap: 2px; min-width: 0;
+      padding: 10px 10px; text-align: left; display: flex; flex-direction: column; gap: 2px; min-width: 0;
       border-top: 4px solid var(--store-color, var(--accent));
     }
     .store-card[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .store-card .name { font-weight: 700; font-size: .95rem; }
+    .store-card .name { font-weight: 700; font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    @media (min-width: 1101px) { .store-card .name { font-size: .84rem; } }
     .store-card .count { font-size: 1.35rem; font-weight: 750; font-variant-numeric: tabular-nums; }
     .store-card .count small { font-size: .78rem; font-weight: 500; color: var(--muted); }
     .store-card .where { font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -343,7 +346,7 @@
       const html = state.stores.map((s) => {
         const ok = s.status === 'ok' || s.stale || s.status === 'skipped';
         const n = state.deals.filter((d) => d.store_id === s.store_id && d.tier !== 'produce').length;
-        const where = s.stale ? 'From last update' : (s.offers_scanned ? `${s.offers_scanned} offers checked` : '');
+        const where = s.stale ? 'From last update' : (s.offers_scanned ? `${s.offers_scanned} offers` : '');
         const label = s.status === 'blocked' ? 'Unavailable' : (ok ? '' : 'Not updated');
         const leaflet = safeUrl(s.leaflet_url);
         if (!ok && leaflet) {
