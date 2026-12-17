@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-15T13:14:29+00:00",
+ "generated_at": "2026-12-17T05:32:24+00:00",
  "postal_code": "12487",
  "week": {
   "number": 51,
@@ -8,9 +8,9 @@
   "to": "2026-12-19"
  },
  "summary": {
-  "total": 95,
+  "total": 96,
   "by_tier": {
-   "produce": 86,
+   "produce": 87,
    "veggie": 2,
    "vegan": 7
   }
@@ -32,8 +32,8 @@
    "status": "ok",
    "message": null,
    "location": null,
-   "offers_scanned": 298,
-   "deals_found": 22,
+   "offers_scanned": 258,
+   "deals_found": 23,
    "leaflet_url": null
   },
   {
@@ -209,7 +209,7 @@
    "valid_from": "2026-12-14",
    "valid_to": "2026-12-19",
    "url": "https://filiale.kaufland.de/angebote/uebersicht.html",
-   "image": "https://kaufland.media.schwarz/is/image/schwarz/4000607529702_DE_P",
+   "image": "https://kaufland.media.schwarz/is/image/schwarz/01278501",
    "tier": "veggie",
    "reason": "some varieties vegan"
   },
@@ -1027,6 +1027,22 @@
    "reason": "fruit & veg"
   },
   {
+   "id": "3a3ff64e145f",
+   "store_id": "aldi_nord",
+   "store": "Aldi Nord",
+   "name": "Gurke",
+   "description": "Klasse 1; Griechenland, Spanien",
+   "category": "Obst & Gemüse",
+   "price": 0.69,
+   "pack_size": "Stück",
+   "valid_from": "2026-12-17",
+   "valid_to": "2026-12-19",
+   "url": "https://www.aldi-nord.de/produkt/gurke-61700000003.html",
+   "image": "https://s7g10.scene7.com/is/image/aldinord/6170_33_2025_gurke_0033_on_271026_082334",
+   "tier": "produce",
+   "reason": "fruit & veg"
+  },
+  {
    "id": "cff1f53cf2fa",
    "store_id": "aldi_nord",
    "store": "Aldi Nord",
@@ -1056,6 +1072,39 @@
    "valid_to": "2026-12-19",
    "url": "https://www.aldi-nord.de/produkt/kiwi-gruen-61580000001.html",
    "image": "https://s7g10.scene7.com/is/image/aldinord/6158_51_2026_kiwi_ohnelogo_on_301126_145712",
+   "tier": "produce",
+   "reason": "fruit & veg"
+  },
+  {
+   "id": "b99b9b3f4251",
+   "store_id": "aldi_nord",
+   "store": "Aldi Nord",
+   "name": "Kiwis rot",
+   "description": "Klasse 1; Italien",
+   "category": "Obst & Gemüse",
+   "price": 1.79,
+   "pack_size": "3er-Schale",
+   "valid_from": "2026-12-17",
+   "valid_to": "2026-12-19",
+   "url": "https://www.aldi-nord.de/produkt/kiwis-rot-10318750001.html",
+   "image": "https://s7g10.scene7.com/is/image/aldinord/1031875_52_2025_kiwi_rot_on_251126_111212",
+   "tier": "produce",
+   "reason": "fruit & veg"
+  },
+  {
+   "id": "0fb7e7556abe",
+   "store_id": "aldi_nord",
+   "store": "Aldi Nord",
+   "name": "Kräutertopf",
+   "brand": "Bio",
+   "description": "Verschiedene Sorten; Deutschland",
+   "category": "Obst & Gemüse",
+   "price": 1.19,
+   "pack_size": "Topf",
+   "valid_from": "2026-12-17",
+   "valid_to": "2026-12-19",
+   "url": "https://www.aldi-nord.de/produkt/kraeutertopf-10292510001.html",
+   "image": "https://s7g10.scene7.com/is/image/aldinord/8033_03_2021_biotopfkraeuter_0003_bio_on_comp_301026_103131",
    "tier": "produce",
    "reason": "fruit & veg"
   },
@@ -1140,40 +1189,6 @@
    "valid_to": "2026-12-19",
    "url": "https://www.aldi-nord.de/produkt/romatomaten-64360000001.html",
    "image": "https://s7g10.scene7.com/is/image/aldinord/6436_03_2021_romatomaten_0160_on_241126_150144",
-   "tier": "produce",
-   "reason": "fruit & veg"
-  },
-  {
-   "id": "d5cc94bd8693",
-   "store_id": "aldi_nord",
-   "store": "Aldi Nord",
-   "name": "Speisekartoffeln",
-   "description": "Festkochend; Deutschland",
-   "category": "Obst & Gemüse",
-   "price": 2.99,
-   "pack_size": "5-kg-Netz",
-   "unit_price": "1 kg = 0,60 €",
-   "valid_from": "2026-12-14",
-   "valid_to": "2026-12-19",
-   "url": "https://www.aldi-nord.de/produkt/speisekartoffeln-6104.html",
-   "image": "https://s7g10.scene7.com/is/image/aldinord/6104_18_2026_speisekartoffeln_on_251126_115620",
-   "tier": "produce",
-   "reason": "fruit & veg"
-  },
-  {
-   "id": "195b76613a59",
-   "store_id": "aldi_nord",
-   "store": "Aldi Nord",
-   "name": "Speisemöhren",
-   "description": "Klasse 1; Deutschland",
-   "category": "Obst & Gemüse",
-   "price": 1.11,
-   "pack_size": "2-kg-Beutel",
-   "unit_price": "1 kg = 0,56 €",
-   "valid_from": "2026-12-14",
-   "valid_to": "2026-12-19",
-   "url": "https://www.aldi-nord.de/produkt/speisemoehren-853.html",
-   "image": "https://s7g10.scene7.com/is/image/aldinord/6269_0853_6267_28_2025_moehren_02_on_251126_115453",
    "tier": "produce",
    "reason": "fruit & veg"
   },
