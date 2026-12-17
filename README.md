@@ -49,7 +49,7 @@ code 1 only if *no* store could be read.
 | Store | Source | Notes |
 |---|---|---|
 | Aldi Nord | `__NEXT_DATA__` of aldi-nord.de/angebote | National offers |
-| REWE | Offer page of the nearest market + offer tiles API | Regional, nearest market to the postcode |
+| REWE | Offer page of the nearest market + offer tiles API | Regional, nearest market to the postcode. REWE refuses GitHub's servers (HTTP 403) but works from a home connection – see *REWE from your PC* below. |
 | Kaufland | Offer page rendered for the nearest store | Regional, nearest store to the postcode |
 | Penny | JSON-LD on penny.de/angebote, detail pages for discount/app price | National offers |
 | Lidl | Lidl online-shop search (vegan, pflanzlich, tofu, …) | Lidl's weekly *food* leaflet is images only, so only discounted items found via the shop search appear. Lidl rate-limits this API (HTTP 401); the run backs off and keeps the last known Lidl deals. |
@@ -84,6 +84,31 @@ add a case to `tests/test_vegan_matcher.py`.
 4. Open `https://<user>.github.io/<repo>/` on your phone → *Install app* / *Add to Home Screen*.
 
 All paths in the PWA are relative, so it works under any sub-path.
+
+### REWE from your PC
+
+REWE answers requests from GitHub's data-centre servers with HTTP 403, so the
+workflow only carries the last known REWE deals forward. `local_update.py`
+refreshes REWE from your own connection and pushes the new `deals.json`:
+
+```powershell
+.venv\Scripts\python.exe local_update.py --dry-run   # test: refresh only, no commit
+.venv\Scripts\python.exe local_update.py             # pull, refresh REWE, commit + push
+```
+
+Run it on Monday and Thursday after the workflow (06:30), e.g. with Windows Task Scheduler:
+
+```powershell
+$py = "$PWD\.venv\Scripts\python.exe"
+$action  = New-ScheduledTaskAction -Execute $py -Argument "local_update.py" -WorkingDirectory $PWD
+$trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday,Thursday -At 08:00
+$set     = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Minutes 15)
+Register-ScheduledTask -TaskName "Vegan Deals - REWE" -Action $action -Trigger $trigger -Settings $set
+```
+
+`-StartWhenAvailable` runs a missed update as soon as the PC is on again.
+The log is in `output/local_update.log`. Remove the task with
+`Unregister-ScheduledTask -TaskName "Vegan Deals - REWE"`.
 
 ## Project layout
 
