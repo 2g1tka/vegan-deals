@@ -59,7 +59,7 @@ def main() -> int:
         if git("status", "--porcelain", "--", DATA).stdout.strip():
             log(f"{DATA} has uncommitted changes - not touching it. Commit or discard them first.")
             return 1
-        git("pull", "--ff-only", "--quiet")
+        git("pull", "--rebase", "--autostash", "--quiet")
 
     for attempt in (1, 2):
         stores = refresh()
@@ -89,7 +89,7 @@ def main() -> int:
         # take theirs, and redo the refresh on top of it.
         log("push rejected - pulling the newer data and trying again")
         git("reset", "--quiet", "--keep", "HEAD~1")  # --keep: other local edits survive
-        git("pull", "--ff-only", "--quiet")
+        git("pull", "--rebase", "--autostash", "--quiet")
     log("giving up after 2 attempts")
     return 1
 
