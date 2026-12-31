@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-30T19:39:43+01:00",
+ "generated_at": "2026-12-31T05:32:31+00:00",
  "postal_code": "12487",
  "week": {
   "number": 53,
@@ -10,9 +10,9 @@
  "summary": {
   "total": 106,
   "by_tier": {
-   "produce": 80,
+   "produce": 81,
    "veggie": 5,
-   "vegan": 21
+   "vegan": 20
   }
  },
  "stores": [
@@ -32,18 +32,19 @@
    "status": "ok",
    "message": null,
    "location": null,
-   "offers_scanned": 263,
+   "offers_scanned": 218,
    "deals_found": 21,
    "leaflet_url": null
   },
   {
    "store_id": "rewe",
    "store": "REWE",
-   "status": "ok",
-   "message": null,
-   "location": "REWE Christoph Kluwe oHG, Sterndamm 31,33,35",
-   "offers_scanned": 237,
+   "status": "blocked",
+   "message": "www.rewe.de refuses automated requests (HTTP 403) - showing 26 deals from the previous update",
+   "location": null,
+   "offers_scanned": 0,
    "deals_found": 26,
+   "stale": true,
    "leaflet_url": null
   },
   {
@@ -52,8 +53,8 @@
    "status": "ok",
    "message": null,
    "location": "Kaufland Berlin-Adlershof, Rudower Chaussee 12",
-   "offers_scanned": 663,
-   "deals_found": 42,
+   "offers_scanned": 614,
+   "deals_found": 43,
    "leaflet_url": null
   },
   {
@@ -62,7 +63,7 @@
    "status": "ok",
    "message": null,
    "location": null,
-   "offers_scanned": 216,
+   "offers_scanned": 217,
    "deals_found": 6,
    "leaflet_url": null
   },
@@ -102,8 +103,8 @@
    "status": "ok",
    "message": null,
    "location": null,
-   "offers_scanned": 146,
-   "deals_found": 1,
+   "offers_scanned": 150,
+   "deals_found": 0,
    "leaflet_url": "https://www.budni.de/sortiment/angebote"
   }
  ],
@@ -127,25 +128,6 @@
    "image": "https://kaufland.media.schwarz/is/image/schwarz/01601467",
    "tier": "vegan",
    "reason": "pflanzlich"
-  },
-  {
-   "id": "c563df686ab1",
-   "store_id": "budni",
-   "store": "Budni",
-   "name": "Falafel",
-   "brand": "Alnatura",
-   "category": "Lebensmittel & Getränke",
-   "price": 2.29,
-   "original_price": 2.99,
-   "discount_percent": 23,
-   "pack_size": "200 g",
-   "unit_price": "1 kg = 11,45 €",
-   "valid_from": "2026-12-28",
-   "valid_to": "2027-01-03",
-   "url": "https://www.budni.de/sortiment/produkte/4522763001",
-   "image": "https://api-gateway-prod.budni-service.app/image/public/epim/170340c631bcbb7d542aa3e2c382a49fc982d4784f5a4231ce12e052c9f53f7d/small.webp",
-   "tier": "vegan",
-   "reason": "falafel"
   },
   {
    "id": "23c96dbcabe4",
@@ -586,6 +568,24 @@
    "reason": "vegetarian alternative"
   },
   {
+   "id": "55db8fbecf28",
+   "store_id": "kaufland",
+   "store": "Kaufland",
+   "name": "Niederl./span. Gurke, lose",
+   "description": "Kl. I",
+   "category": "Unsere Preisknüller zum Wochenende",
+   "price": 0.59,
+   "original_price": 1.29,
+   "discount_percent": 54,
+   "pack_size": "je Stück",
+   "valid_from": "2027-01-02",
+   "valid_to": "2027-01-02",
+   "url": "https://filiale.kaufland.de/angebote/uebersicht.html",
+   "image": "https://kaufland.media.schwarz/is/image/schwarz/4300175308243_DE_P",
+   "tier": "produce",
+   "reason": "fruit & veg"
+  },
+  {
    "id": "2583528a5acf",
    "store_id": "kaufland",
    "store": "Kaufland",
@@ -990,7 +990,7 @@
    "valid_from": "2026-12-28",
    "valid_to": "2027-01-02",
    "url": "https://filiale.kaufland.de/angebote/uebersicht.html",
-   "image": "https://kaufland.media.schwarz/is/image/schwarz/4337185372414_DE_P-1",
+   "image": "https://kaufland.media.schwarz/is/image/schwarz/4337185372414_DE_P",
    "tier": "produce",
    "reason": "fruit & veg"
   },
@@ -1009,7 +1009,7 @@
    "valid_from": "2026-12-28",
    "valid_to": "2027-01-02",
    "url": "https://filiale.kaufland.de/angebote/uebersicht.html",
-   "image": "https://kaufland.media.schwarz/is/image/schwarz/4335896761176_DE_P-1",
+   "image": "https://kaufland.media.schwarz/is/image/schwarz/4335896761176_DE_P",
    "tier": "produce",
    "reason": "fruit & veg"
   },
@@ -1104,7 +1104,7 @@
    "valid_from": "2026-12-28",
    "valid_to": "2027-01-02",
    "url": "https://filiale.kaufland.de/angebote/uebersicht.html",
-   "image": "https://kaufland.media.schwarz/is/image/schwarz/4067776102075_DE_P-1",
+   "image": "https://kaufland.media.schwarz/is/image/schwarz/4067776102075_DE_P",
    "tier": "produce",
    "reason": "fruit & veg"
   },
@@ -1158,7 +1158,7 @@
    "valid_from": "2026-12-28",
    "valid_to": "2027-01-02",
    "url": "https://filiale.kaufland.de/angebote/uebersicht.html",
-   "image": "https://kaufland.media.schwarz/is/image/schwarz/4067776114740_DE_P-1",
+   "image": "https://kaufland.media.schwarz/is/image/schwarz/4067776114740_DE_P",
    "tier": "produce",
    "reason": "fruit & veg"
   },
@@ -1290,7 +1290,7 @@
    "valid_from": "2026-12-28",
    "valid_to": "2027-01-02",
    "url": "https://www.aldi-nord.de/produkt/bio-mandarinen-25440000001.html",
-   "image": "https://prd.an-pcm.com/dam/unresolved/de/1018281_27_2026_mandarinen_bio_on_211226_174529.png",
+   "image": "https://prd.an-pcm.com/dam/unresolved/de/1018281_27_2026_mandarinen_bio_211226_174529_281226_074209.png",
    "tier": "produce",
    "reason": "fruit & veg"
   },
