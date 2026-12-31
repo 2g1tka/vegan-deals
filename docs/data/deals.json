@@ -1,6 +1,6 @@
 {
  "schema": 2,
- "generated_at": "2026-12-31T05:32:31+00:00",
+ "generated_at": "2026-12-31T09:45:54+01:00",
  "postal_code": "12487",
  "week": {
   "number": 53,
@@ -39,12 +39,11 @@
   {
    "store_id": "rewe",
    "store": "REWE",
-   "status": "blocked",
-   "message": "www.rewe.de refuses automated requests (HTTP 403) - showing 26 deals from the previous update",
-   "location": null,
-   "offers_scanned": 0,
+   "status": "ok",
+   "message": null,
+   "location": "REWE Christoph Kluwe oHG, Sterndamm 31,33,35",
+   "offers_scanned": 237,
    "deals_found": 26,
-   "stale": true,
    "leaflet_url": null
   },
   {
